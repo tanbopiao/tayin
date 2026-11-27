@@ -1,73 +1,55 @@
-html2canvas
-===========
+<h2 align="center">
+    <br>
+    拓印 Tayin — html2canvas (community revival)
+    <br>
+    Screenshots with JavaScript
+</h2>
 
-[Homepage](https://html2canvas.hertzen.com) | [Downloads](https://github.com/niklasvh/html2canvas/releases) | [Questions](https://github.com/niklasvh/html2canvas/discussions/categories/q-a)
+<p align="center">
+  <a href="#why-tayin">Why Tayin</a> •
+  <a href="#revival-status">Revival status</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#contributing">Contributing</a> •
+  <a href="#acknowledgments">Acknowledgments</a>
+</p>
 
-[![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/niklasvh/html2canvas?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge) 
-![CI](https://github.com/niklasvh/html2canvas/workflows/CI/badge.svg?branch=master)
-[![NPM Downloads](https://img.shields.io/npm/dm/html2canvas.svg)](https://www.npmjs.org/package/html2canvas)
-[![NPM Version](https://img.shields.io/npm/v/html2canvas.svg)](https://www.npmjs.org/package/html2canvas)
+---
 
-#### JavaScript HTML renderer ####
+**Why Tayin (拓印)?** Tayin is the traditional Chinese art of taking rubbings — pressing a sheet of paper onto a carved surface and lifting away its exact image. Rendering a DOM node to a canvas does exactly that. The name honors the tool's essence.
 
- The script allows you to take "screenshots" of webpages or parts of it, directly on the users browser. The screenshot is based on the DOM and as such may not be 100% accurate to the real representation as it does not make an actual screenshot, but builds the screenshot based on the information available on the page.
+This is a **community revival** of [html2canvas](https://github.com/niklasvh/html2canvas) — the library that renders an element in a browser into a canvas, entirely client-side, no server round-trip.
 
+The upstream project has been effectively dormant: the last commit to `main` was January 2022, the last release v1.4.1 shipped January 2022, and **77 pull requests** sat unreviewed while 976 open issues accumulated. The community never stopped contributing — the maintainers stopped responding. This repository continues that work.
 
-### How does it work? ###
-The script renders the current page as a canvas image, by reading the DOM and the different styles applied to the elements.
+## Revival status
 
-It does **not require any rendering from the server**, as the whole image is created on the **client's browser**. However, as it is heavily dependent on the browser, this library is *not suitable* to be used in nodejs.
-It doesn't magically circumvent any browser content policy restrictions either, so rendering cross-origin content will require a [proxy](https://github.com/niklasvh/html2canvas/wiki/Proxies) to get the content to the [same origin](http://en.wikipedia.org/wiki/Same_origin_policy).
+- **Fork basis**: upstream `main` at `6020386` (2022-01-23), preserving full history and the original MIT license.
+- **Triage**: all 77 open pull requests were reviewed and triaged; same-problem clusters are being merged into the best implementation, standards-compliance fixes land first.
+- **Upstream invitation**: every PR and issue author is invited to bring their original PR/issue number here — see [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md) for the full honor roll.
+- The original README is preserved at [docs/README-upstream.md](docs/README-upstream.md).
 
-The script is still in a **very experimental state**, so I don't recommend using it in a production environment nor start building applications with it yet, as there will be still major changes made.
+## Usage
 
-### Browser compatibility ###
+```bash
+npm install tayin  # or: html2canvas revival build
+```
 
-The library should work fine on the following browsers (with `Promise` polyfill):
+```javascript
+import tayin from 'tayin';
 
-* Firefox 3.5+
-* Google Chrome
-* Opera 12+
-* IE9+
-* Safari 6+
+tayin(document.body).then(canvas => {
+    document.body.appendChild(canvas);
+});
+```
 
-As each CSS property needs to be manually built to be supported, there are a number of properties that are not yet supported.
+## Contributing
 
-### Usage ###
+Pull requests welcome — bring your original upstream PR number if you had one, and it will be honored in review order. See the triage notes in the repository discussions for how same-problem clusters are merged.
 
-The html2canvas library utilizes `Promise`s and expects them to be available in the global context. If you wish to
-support [older browsers](http://caniuse.com/#search=promise) that do not natively support `Promise`s, please include a polyfill such as
-[es6-promise](https://github.com/jakearchibald/es6-promise) before including `html2canvas`.
+## Acknowledgments
 
-To render an `element` with html2canvas, simply call:
-` html2canvas(element[, options]);`
+html2canvas was created by [Niklas von Hertzen](https://github.com/niklasvh) and shaped by hundreds of contributors. Every open PR and issue author at fork time is listed in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
 
-The function returns a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) containing the `<canvas>` element. Simply add a promise fulfillment handler to the promise using `then`:
+## License
 
-    html2canvas(document.body).then(function(canvas) {
-        document.body.appendChild(canvas);
-    });
-
-### Building ###
-
-You can download ready builds [here](https://github.com/niklasvh/html2canvas/releases).
-
-Clone git repository:
-
-    $ git clone git://github.com/niklasvh/html2canvas.git
-
-Install dependencies:
-
-    $ npm install
-
-Build browser bundle
-
-    $ npm run build
-
-### Examples ###
-
-For more information and examples, please visit the [homepage](https://html2canvas.hertzen.com) or try the [test console](https://html2canvas.hertzen.com/tests/).
-
-### Contributing ###
-
-If you wish to contribute to the project, please send the pull requests to the develop branch. Before submitting any changes, try and test that the changes work with all the support browsers. If some CSS property isn't supported or is incomplete, please create appropriate tests for it as well before submitting any code changes.
+This project is released under the [MIT License](LICENSE). Upstream copyright and license are preserved in full.
