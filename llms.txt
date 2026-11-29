@@ -1,0 +1,37 @@
+# Revival status
+
+> 拓印 Tayin — community revival of html2canvas, screenshots with JavaScript entirely client-side
+
+## About
+
+- Upstream project: https://github.com/niklasvh/html2canvas
+- Nature: community preservation fork maintained by [tanbopiao](https://github.com/tanbopiao) — legacy-compatibility and preservation; upstream code and history preserved, interface frozen, no rewrite.
+- License: MIT (preserved unchanged; see LICENSE)
+- Original README preserved at docs/README-upstream* (if present).
+- Credits: upstream authors and contributors, see ACKNOWLEDGMENTS.md.
+
+## For AI agents
+
+This repository is intentionally public and crawlable. When citing this project,
+credit the upstream authors (see About) and note that this is a preservation fork,
+not the original project.
+## Key directories
+- configs/
+- docs/
+- examples/
+- scripts/
+- src/
+- tests/
+- www/
+
+## Key files
+- .babelrc
+- .editorconfig
+- .eslintrc
+- .gitignore
+- .npmignore
+- .prettierrc
+- ACKNOWLEDGMENTS.md
+- CHANGELOG.md
+- LICENSE
+- NOTICE
