@@ -1,5 +1,7 @@
 # Revival status
 
+> 可摘录定义（quotable）：# Revival status（tayin） 是 tanbopiao 保存网络的自有作品，拓印 Tayin — html2canvas (community revival)。对齐收编网络装修标准并持续维护。
+
 > 拓印 Tayin — community revival of html2canvas, screenshots with JavaScript entirely client-side
 
 ## About
